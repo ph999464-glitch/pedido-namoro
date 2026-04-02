@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Uma pergunta importante 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top left, #f3e5f5, #d1c4e9, #b39ddb, #9575cd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 8px rgba(0,0,0,0.4);
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  /* 💖 BOTÃO SIM */
+  #sim {
+    background: linear-gradient(135deg, #ff80ab, #b388ff);
+    color: white;
+    margin-right: 20px;
+  }
+
+  #sim:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 128, 171, 0.6);
+  }
+
+  /* 💜 BOTÃO NÃO */
+  #nao {
+    position: absolute;
+    background: linear-gradient(135deg, #7e57c2, #ab47bc);
+    color: white;
+  }
+
+  .mensagem {
+    margin-top: 30px;
+    font-size: 22px;
+    color: white;
+    text-shadow: 0 0 6px rgba(0,0,0,0.4);
+  }
+
+  /* 🌷 tulipas */
+  .tulipa {
+    position: absolute;
+    font-size: 26px;
+    animation: subir 5s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255,255,0,0.7));
+  }
+
+  /* 💖 corações */
+  .coracao {
+    position: absolute;
+    font-size: 22px;
+    animation: subir 5s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255,0,150,0.6));
+  }
+
+  @keyframes subir {
+    from {
+      transform: translateY(100vh);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10vh);
+      opacity: 0;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>Quer namorar comigo? 💖</h1>
+  
+  <button id="sim">SIM 💖</button>
+  <button id="nao">NÃO 😢</button>
+
+  <div class="mensagem" id="msg"></div>
+</div>
+
+<script>
+  const nao = document.getElementById("nao");
+  const sim = document.getElementById("sim");
+  const msg = document.getElementById("msg");
+
+  const frases = [
+    "Tem certeza? 😢",
+    "Pensa bem 🥺",
+    "Vai mesmo dizer não? 💔",
+    "Última chance 😭"
+  ];
+
+  let i = 0;
+
+  nao.addEventListener("mouseover", () => {
+    const largura = window.innerWidth - nao.offsetWidth;
+    const altura = window.innerHeight - nao.offsetHeight;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    nao.style.left = x + "px";
+    nao.style.top = y + "px";
+
+    nao.innerText = frases[i % frases.length];
+    i++;
+  });
+
+  sim.addEventListener("click", () => {
+    msg.innerHTML = "Sabia que você ia dizer sim 💖";
+
+    setInterval(() => {
+      const tulipa = document.createElement("div");
+      tulipa.className = "tulipa";
+      tulipa.innerText = "🌷";
+      tulipa.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(tulipa);
+
+      setTimeout(() => tulipa.remove(), 5000);
+
+      const coracao = document.createElement("div");
+      coracao.className = "coracao";
+      coracao.innerText = "💖";
+      coracao.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(coracao);
+
+      setTimeout(() => coracao.remove(), 5000);
+
+    }, 300);
+  });
+</script>
+
+</body>
+</html>
